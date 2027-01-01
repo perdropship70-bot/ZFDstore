@@ -1,0 +1,184 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-cream text-charcoal antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+  ::selection {
+    @apply bg-orange-500 text-white;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Sora', 'Inter', system-ui, sans-serif;
+  }
+}
+
+/* ---------- Keyframe animations ---------- */
+
+@keyframes letter-in {
+  from { opacity: 0; transform: translateY(24px) rotate(4deg); }
+  to { opacity: 1; transform: translateY(0) rotate(0deg); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(36px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounce-in {
+  0% { transform: scale(0.3); opacity: 0; }
+  60% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+@keyframes modal-in {
+  from { opacity: 0; transform: scale(0.94) translateY(14px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+
+@keyframes card-shine {
+  from { transform: translateX(-120%) skewX(-18deg); }
+  to { transform: translateX(220%) skewX(-18deg); }
+}
+
+/* Inspired by Z.F.D Stroy Market animations */
+@keyframes drop-down {
+  0% { transform: translateY(-60%); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes dropdown-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes water-fill-wavy {
+  0% { background-position: 0% 100%; }
+  100% { background-position: 100% 0%; }
+}
+
+@keyframes deal-copy-in {
+  from { opacity: 0; transform: translateX(-14px) translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes deal-image-in {
+  from { opacity: 0; transform: translateX(22px) scale(1.025); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes card-enter {
+  from { opacity: 0; transform: translateY(18px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.anim-letter { display: inline-block; opacity: 0; animation: letter-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.anim-fade-up { animation: fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-entry { animation: fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards; animation-delay: var(--entry-delay, 0ms); }
+.anim-card-enter { animation: card-enter 0.62s cubic-bezier(0.22, 1, 0.36, 1) backwards; animation-delay: var(--entry-delay, 0ms); }
+.anim-drop-down { animation: drop-down 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.anim-dropdown { animation: dropdown-in 0.18s ease-out both; transform-origin: top right; }
+.anim-deal-copy { animation: deal-copy-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-deal-image { animation: deal-image-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-modal-in { animation: modal-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-bounce-in { animation: bounce-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Wavy liquid fill hover effect for outline/secondary buttons */
+.btn-water-fill {
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+  transition: color 0.35s ease, transform 0.25s ease, border-color 0.35s ease;
+}
+.btn-water-fill::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(125deg, #f97316 0%, #ea580c 50%, #fb923c 100%);
+  background-size: 220% 220%;
+  transform: translateY(102%);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-water-fill:hover::before {
+  transform: translateY(0);
+  animation: water-fill-wavy 1.2s ease-in-out forwards;
+}
+.btn-water-fill:hover {
+  color: #fff;
+  border-color: transparent;
+}
+
+.hover-shine {
+  position: relative;
+  overflow: hidden;
+}
+.hover-shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+  transform: translateX(-120%) skewX(-18deg);
+  pointer-events: none;
+}
+.hover-shine:hover::after {
+  animation: card-shine 0.85s ease;
+}
+
+/* Keep legacy reveal nodes visible until their one-time entry animation is applied. */
+.reveal {
+  opacity: 1;
+  transform: none;
+}
+.reveal-pending {
+  opacity: 0;
+  transform: translateY(22px);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-letter, .anim-fade-up, .anim-entry, .anim-card-enter, .anim-modal-in, .anim-dropdown, .anim-drop-down, .anim-deal-copy, .anim-deal-image { opacity: 1; animation: none; transform: none; }
+  .reveal, .reveal-pending { opacity: 1; transform: none; transition: none; }
+}
+
+/* Fly-to-cart dot */
+.fly-dot {
+  position: fixed;
+  z-index: 90;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #f97316;
+  pointer-events: none;
+  transition: transform 0.7s cubic-bezier(0.5, -0.2, 0.75, 0.4), opacity 0.7s ease-in;
+}
+
+/* Custom scrollbar for rails */
+.rail::-webkit-scrollbar { height: 6px; }
+.rail::-webkit-scrollbar-track { background: transparent; }
+.rail::-webkit-scrollbar-thumb { background: #fdba74; border-radius: 9999px; }
+
+.text-shimmer {
+  background: linear-gradient(110deg, #f97316 30%, #fdba74 45%, #f97316 60%);
+  background-size: 100% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

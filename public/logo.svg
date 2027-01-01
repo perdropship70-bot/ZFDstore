@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 52" fill="none">
+  <defs>
+    <linearGradient id="qbLogo" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#C2410C"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="48" height="48" rx="12" fill="url(#qbLogo)"/>
+  <path d="M13 30C13 22.268 18.82 16 26 16C33.18 16 39 22.268 39 30H13Z" fill="#FDF8F2"/>
+  <rect x="23.5" y="12" width="5" height="12" rx="2.5" fill="#FDF8F2"/>
+  <rect x="10" y="30" width="32" height="5" rx="2.5" fill="#1F1B16"/>
+  <rect x="15" y="37" width="9.5" height="4" rx="1.2" fill="#FED7AA"/>
+  <rect x="27" y="37" width="10" height="4" rx="1.2" fill="#FDF8F2"/>
+  <text x="60" y="33" font-family="Sora, Inter, sans-serif" font-size="22" font-weight="800" fill="#1F1B16">Qurilish<tspan fill="#F97316">Bozor</tspan></text>
+</svg>
