@@ -185,6 +185,7 @@ export interface AuthResult {
   ok: boolean;
   errorKey?: 'auth_err_invalid' | 'auth_err_exists' | 'auth_err_pwd_len' | 'auth_err_suspended' | 'auth_err_fields';
   message?: string;
+  requiresEmailConfirmation?: boolean;
 }
 
 export interface PlaceOrderInput {
@@ -435,9 +436,14 @@ export function MarketplaceProvider({ children }: { children: ReactNode }) {
         const { data, error } = await supabase.auth.signUp({
           email,
           password,
-          options: { data: { full_name: fullName.trim(), phone: phone.trim() } },
+          options: {
+            data: { full_name: fullName.trim(), phone: phone.trim() },
+            emailRedirectTo: window.location.origin,
+          },
         });
         if (error) return { ok: false, errorKey: 'auth_err_exists', message: error.message };
+        if (!data.user) return { ok: false, errorKey: 'auth_err_fields' };
+        if (!data.session) return { ok: true, requiresEmailConfirmation: true };
         if (data.user) {
           setCurrentUserId(data.user.id);
           mergeGuestStateIntoUser(data.user.id);

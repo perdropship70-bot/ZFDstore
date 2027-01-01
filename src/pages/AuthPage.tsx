@@ -51,6 +51,7 @@ export function AuthPage({ onSuccess, nextPath }: AuthPageProps) {
   const [password, setPassword] = useState('');
   const [confirmPwd, setConfirmPwd] = useState('');
   const [error, setError] = useState('');
+  const [confirmationNotice, setConfirmationNotice] = useState('');
   const [busy, setBusy] = useState(false);
 
   const routeForRole = (role: UserRole) => {
@@ -72,6 +73,7 @@ export function AuthPage({ onSuccess, nextPath }: AuthPageProps) {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+    setConfirmationNotice('');
     setBusy(true);
     try {
       if (mode === 'login') {
@@ -91,6 +93,10 @@ export function AuthPage({ onSuccess, nextPath }: AuthPageProps) {
         const res = await registerWithEmail(fullName, email, password, phone);
         if (!res.ok) {
           setError(res.message || (res.errorKey ? t[res.errorKey] : t.auth_err_fields));
+        } else if (res.requiresEmailConfirmation) {
+          setConfirmationNotice(t.auth_confirmation_sent);
+          setPassword('');
+          setConfirmPwd('');
         } else {
           showToast(t.saved_ok);
           onSuccess(nextPath ? `#${nextPath}` : '#/client');
@@ -103,6 +109,7 @@ export function AuthPage({ onSuccess, nextPath }: AuthPageProps) {
 
   const handleGoogle = async () => {
     setError('');
+    setConfirmationNotice('');
     const isLocalMode = backendMode === 'local';
     const mockEmail = email.trim().toLowerCase();
     if (isLocalMode && !mockEmail) {
@@ -147,6 +154,9 @@ export function AuthPage({ onSuccess, nextPath }: AuthPageProps) {
         </button>
         {backendMode === 'local' && (
           <p className="mt-2 text-center text-xs text-ink/60">{t.auth_google_local_note}</p>
+        )}
+        {backendMode === 'local' && mode === 'register' && (
+          <p className="mt-2 text-center text-xs text-ink/60">{t.auth_email_local_note}</p>
         )}
 
         <div className="my-6 flex items-center gap-3 text-xs font-semibold uppercase tracking-wider text-ink/40">
@@ -253,6 +263,11 @@ export function AuthPage({ onSuccess, nextPath }: AuthPageProps) {
               {error}
             </p>
           )}
+          {confirmationNotice && (
+            <p role="status" aria-live="polite" className="rounded-xl bg-emerald-50 px-3.5 py-2.5 text-xs font-semibold text-emerald-800 ring-1 ring-emerald-200">
+              {confirmationNotice}
+            </p>
+          )}
 
           <button
             type="submit"
@@ -269,6 +284,7 @@ export function AuthPage({ onSuccess, nextPath }: AuthPageProps) {
             onClick={() => {
               setMode((m) => (m === 'login' ? 'register' : 'login'));
               setError('');
+              setConfirmationNotice('');
             }}
             className="font-bold text-primary-600 hover:underline"
           >

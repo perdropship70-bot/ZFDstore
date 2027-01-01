@@ -19,7 +19,13 @@ QurilishBozor runs in **two seamless modes**:
    - `anon public` key → `VITE_SUPABASE_ANON_KEY`
 3. **SECURITY:** Never place `service_role` keys or Google Client Secrets in `.env` or frontend code.
 
-## 3. Enable Google (Gmail) OAuth
+## 3. Enable Email Confirmation
+1. In Supabase **Authentication → Providers → Email**, enable email confirmations.
+2. Under **Authentication → URL Configuration**, set the site URL and add every allowed return URL, including `http://localhost:5173` and your production site URL.
+3. Email/password registration sends a confirmation link to the address entered by the user. The app keeps the user on the registration page until they confirm it.
+4. For reliable production delivery, configure a custom SMTP provider in the Supabase Auth SMTP settings. The built-in mailer is intended for testing and has strict sending limits.
+
+## 4. Enable Google OAuth
 1. In Google Cloud Console (https://console.cloud.google.com):
    - Create/select a project.
    - Configure **OAuth consent screen** (External).
@@ -31,12 +37,12 @@ QurilishBozor runs in **two seamless modes**:
    - Toggle **Enabled**, paste the **Client ID** and **Client Secret**, and save.
    - Under **Authentication → URL Configuration**, add your site URL (e.g., `http://localhost:5173` and your Netlify production URL) to **Redirect URLs**.
 
-## 4. Roles & First Boss User
+## 5. Roles & First Boss User
 - The **very first user** to sign up is automatically assigned the `boss` role by the `trg_first_user_boss` database trigger.
 - Subsequent users default to `client`.
 - Only a `boss` can promote/demote users between `client`, `admin`, and `boss`.
 
-## 5. Deploy to Netlify
+## 6. Deploy to Netlify
 - Build command: `npm run build`
 - Publish directory: `dist`
 - Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` under Netlify **Site settings → Environment variables**.
